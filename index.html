@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    .calculator{
+      border:2px solid black;
+      height:19rem;
+      width:15rem;
+      background-color: rgb(155, 36, 165);
+    }
+    .inside{
+      margin:1rem;
+      margin-top: 2rem;
+      margin-left: 2rem;
+    }
+    #result{
+      margin-bottom: 1rem;
+      height: 25px;
+    }
+    button{
+      height:36px;
+      width:36px;
+      margin:2px;    
+      color:white;
+      background-color:rgba(73, 77, 185, 0.673);
+      border:none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="inside">
+      <input type="text" name="result" id="result" readonly>
+    <div class="first">
+      <button onclick="appendvalue('7')">7</button>
+      <button onclick="appendvalue('8')">8</button>
+      <button onclick="appendvalue('9')">9</button>
+      <button onclick="appendvalue('/')">/</button>
+    </div>
+    <div class="second">
+      <button onclick="appendvalue('4')">4</button>
+      <button onclick="appendvalue('5')">5</button>
+      <button onclick="appendvalue('6')">6</button>
+      <button onclick="appendvalue('*')">*</button>
+    </div>
+    <div class="third">
+      <button onclick="appendvalue('1')">1</button>
+      <button onclick="appendvalue('2')">2</button>
+      <button onclick="appendvalue('3')">3</button>
+      <button onclick="appendvalue('-')">-</button>
+    </div>
+    <div class="fourth">
+      
+      <button onclick="appendvalue('0')">0</button>
+      <button onclick="appendvalue('.')">.</button>
+      <button onclick="appendvalue('+')">+</button>
+      <button style="background-color:green;" onclick="calculate()">=</button>
+    </div>
+
+    <div class="last">
+      <button onclick="deleteOne()" style="width:80px;">\</button>
+      <button style="background-color:red; width:80px" onclick="clearsrc()">AC</button>
+    </div>
+    </div>
+
+  </div>
+
+  <script>
+    //add value to input field
+    function appendvalue(val){
+      let display = document.getElementById("result");
+      display.value +=val;
+    }
+
+    //clear the screen
+    function clearsrc(){
+      document.getElementById("result").value = "";
+      
+    }
+
+    //delete one
+    function deleteOne(){
+      let show = document.getElementById("result");
+      show.value = show.value.slice(0,-1);
+    }
+
+    //calculation
+    function calculate(){
+      let display = document.getElementById("result");
+      try{
+        display.value = eval(display.value);
+      }catch(error){
+        display.value = "Ma Error";
+      }
+    }
+  </script>
+</body>
+</html>
